@@ -25,6 +25,13 @@
 	</repositories>
 
 	<dependencies>
+		<!-- PaperCompat.syncMovementSpeed (module Compat, shaded by the Spigot module) -->
+		<dependency>
+			<groupId>net.goldtreeservers.worldguardextraflags</groupId>
+			<artifactId>compat</artifactId>
+			<version>${project.version}</version>
+			<scope>provided</scope>
+		</dependency>
 		<dependency>
 			<groupId>org.spigotmc</groupId>
 			<artifactId>spigot-api</artifactId>

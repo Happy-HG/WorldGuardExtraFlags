@@ -12,6 +12,7 @@ import com.sk89q.worldguard.session.MoveType;
 import com.sk89q.worldguard.session.Session;
 
 import net.goldtreeservers.worldguardextraflags.flags.Flags;
+import net.goldtreeservers.worldguardextraflags.compat.PaperCompat;
 import net.goldtreeservers.worldguardextraflags.wg.WorldGuardUtils;
 import net.goldtreeservers.worldguardextraflags.wg.wrappers.HandlerWrapper;
 
@@ -80,6 +81,7 @@ public class WalkSpeedFlagHandler extends HandlerWrapper
         		}
             	
         		player.setWalkSpeed(speed.floatValue());
+        		PaperCompat.syncMovementSpeed(player);
         	}
         }
         else
@@ -87,6 +89,7 @@ public class WalkSpeedFlagHandler extends HandlerWrapper
         	if (this.originalWalkSpeed != null)
         	{
         		player.setWalkSpeed(this.originalWalkSpeed);
+        		PaperCompat.syncMovementSpeed(player);
         		
         		this.originalWalkSpeed = null;
         	}
