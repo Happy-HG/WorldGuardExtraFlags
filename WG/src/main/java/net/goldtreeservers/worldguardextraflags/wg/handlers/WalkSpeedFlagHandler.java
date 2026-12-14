@@ -4,6 +4,7 @@ import com.sk89q.worldguard.session.Session;
 
 import com.sk89q.worldguard.session.handler.Handler;
 import net.goldtreeservers.worldguardextraflags.flags.Flags;
+import net.goldtreeservers.worldguardextraflags.wg.MovementSpeedSync;
 
 import org.bukkit.entity.Player;
 
@@ -38,5 +39,6 @@ public class WalkSpeedFlagHandler extends AbstractSpeedFlagHandler
 	protected void setSpeed(Player player, float speed)
 	{
 		player.setWalkSpeed(speed);
+		MovementSpeedSync.send(player);
 	}
 }
