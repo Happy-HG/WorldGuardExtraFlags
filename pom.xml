@@ -34,6 +34,7 @@
    <modules>
    	<module>WG6</module>
    	<module>Common</module>
+   	<module>Compat</module>
    	<module>WG</module>
    	<module>WG7</module>
    	<module>Spigot</module>

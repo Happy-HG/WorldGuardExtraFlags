@@ -1,0 +1,53 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>net.goldtreeservers</groupId>
+		<artifactId>worldguardextraflags</artifactId>
+		<version>4.1.4</version>
+	</parent>
+
+	<!-- Helpers for Paper 1.20.5+ (Bukkit API removed there). paper-api needs a newer javac than the JDK 8 reactor:
+	     compiled by a JDK 21+ javac with release 8 (-Dcompat.javac=/path/to/jdk-21+/bin/javac; default: javac on the PATH),
+	     shaded into the Spigot module. -->
+	<groupId>net.goldtreeservers.worldguardextraflags</groupId>
+	<artifactId>compat</artifactId>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.6.1</version>
+				<configuration>
+					<fork>true</fork>
+					<executable>${compat.javac}</executable>
+					<source combine.self="override"></source>
+					<target combine.self="override"></target>
+					<release>8</release>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+	<properties>
+		<compat.javac>javac</compat.javac>
+	</properties>
+
+	<repositories>
+		<repository>
+			<id>papermc</id>
+			<url>https://repo.papermc.io/repository/maven-public/</url>
+		</repository>
+	</repositories>
+
+	<dependencies>
+		<dependency>
+			<groupId>io.papermc.paper</groupId>
+			<artifactId>paper-api</artifactId>
+			<version>26.3.build.135-beta</version>
+			<scope>provided</scope>
+		</dependency>
+	</dependencies>
+</project>
